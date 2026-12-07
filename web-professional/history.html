@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="auth-pending">
+<head>
+  <script src="../shared/runtime-config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSICOINTERAÇÕES — Painel Profissional</title>
+  <link rel="icon" type="image/png" href="../assets/psicointeracoes-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-portal="professional" data-page="history">
+  <div class="shell">
+    <main class="workspace">
+      <header class="topbar">
+        <button class="mobile-sidebar-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="portal-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="page-heading">
+          <h1>Hist&#243;rico &amp; Evolu&ccedil;&atilde;o</h1>
+        </div>
+        <span class="pill-patient" id="active-patient-pill"></span>
+      </header>
+      <section class="page-view" id="view-history">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Linha do Tempo Longitudinal</h2>
+              <span class="muted">Registros assinados nunca são sobrescritos</span>
+            </div>
+            <div id="timeline-list" class="timeline"></div>
+          </div>
+          <div class="panel">
+            <h2>Registrar Nova Evolução Clínica (Assinada)</h2>
+            <form id="form-note" class="form-grid">
+              <label>Conteúdo da evolução / observação clínica
+                <textarea name="conteudo" rows="5" required placeholder="Descreva evolução, adaptação medicamentosa, sintomas observados..."></textarea>
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" name="visivel_paciente"> Disponibilizar resumo orientativo ao paciente
+              </label>
+              <button type="submit" class="btn-cream">Assinar e Registrar Evolução</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./scripts/history.js"></script>
+</body>
+</html>

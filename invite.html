@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="./shared/runtime-config.js"></script>
+  <title>Ativar acesso · PSICOINTERAÇÕES</title>
+  <link rel="icon" type="image/png" href="./assets/psicointeracoes-mark.png">
+  <style>
+    :root{font-family:Inter,system-ui,sans-serif;color:#21493f;background:#f4f1e9;font-synthesis:none}
+    *{box-sizing:border-box}body{min-height:100svh;margin:0;display:grid;place-items:center;padding:24px}
+    .card{width:min(100%,440px);padding:32px;background:#fff;border:1px solid #d9e2dc;border-radius:20px;box-shadow:0 20px 60px #173b3015}
+    .brand-mark{display:block;width:72px;height:72px;object-fit:contain;margin-bottom:14px}
+    h1{margin:0 0 8px;font-size:25px}p{color:#66847a;line-height:1.55}label{display:grid;gap:7px;margin:18px 0;color:#496e62;font-size:14px}
+    input{height:46px;padding:10px 12px;border:1px solid #cad8d0;border-radius:10px;font:inherit;color:#21493f}
+    button{width:100%;height:48px;margin-top:8px;border:0;border-radius:10px;background:#315b50;color:#fff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}.error{min-height:20px;color:#a8453e;font-size:13px}.success{color:#315b50}
+    .invite-request{padding:14px 0;border-bottom:1px solid #d9e2dc}.invite-request strong{display:block;margin-bottom:8px}.invite-request div{display:flex;gap:8px}.invite-request button{min-width:0;flex:1;padding:0 8px}.invite-request button:last-child,#invite-continue{background:#eff4f0;color:#315b50}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="brand-mark" src="./assets/psicointeracoes-mark.png" alt="">
+    <h1>Ative seu acesso</h1>
+    <p>Crie uma senha para entrar na plataforma PSICOINTERAÇÕES. Seu perfil foi preparado por convite.</p>
+    <form id="invite-form">
+      <label>Nova senha<input name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <label>Confirme a senha<input name="confirm_password" type="password" minlength="8" autocomplete="new-password" required></label>
+      <p id="invite-message" class="error" role="status" aria-live="polite"></p>
+      <button type="submit">Definir senha e continuar</button>
+    </form>
+    <section id="invite-link-confirmation" hidden>
+      <h2>Confirme seu acompanhamento</h2>
+      <p>O profissional solicitou vínculo ao seu perfil. Seus dados clínicos só ficarão acessíveis a ele após sua confirmação.</p>
+      <div id="invite-link-list"></div>
+      <p id="invite-link-error" class="error" role="alert"></p>
+      <button type="button" id="invite-continue">Continuar sem confirmar agora</button>
+    </section>
+  </main>
+  <script type="module" src="./shared/invite.js"></script>
+</body>
+</html>

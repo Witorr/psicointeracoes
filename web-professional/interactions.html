@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="auth-pending">
+<head>
+  <script src="../shared/runtime-config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSICOINTERAÇÕES — Painel Profissional</title>
+  <link rel="icon" type="image/png" href="../assets/psicointeracoes-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-portal="professional" data-page="interactions">
+  <div class="shell">
+    <main class="workspace">
+      <header class="topbar">
+        <button class="mobile-sidebar-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="portal-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="page-heading">
+          <h1>Verificador de Intera&ccedil;&otilde;es</h1>
+        </div>
+        <span class="pill-patient" id="active-patient-pill"></span>
+      </header>
+      <section class="page-view" id="view-interactions">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Selecionar Múltiplos Psicotrópicos (2+)</h2>
+              <span class="muted">Análise de pares e combinações</span>
+            </div>
+            <div id="interaction-checkboxes" class="check-grid"></div>
+            <button type="button" class="btn-cream" id="btn-run-interactions" style="margin-top:16px;">Verificar Interações</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Resultado da Análise Farmacológica</h2>
+              <span class="muted">Fontes: ANVISA, ATC/DDD, DDInter 2.0 (protótipo)</span>
+            </div>
+            <div id="interaction-results">
+              <p class="muted">Selecione ao menos dois psicotrópicos e clique em Verificar Interações.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./scripts/interactions.js"></script>
+</body>
+</html>

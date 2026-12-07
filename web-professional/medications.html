@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" class="auth-pending">
+<head>
+  <script src="../shared/runtime-config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSICOINTERAÇÕES — Painel Profissional</title>
+  <link rel="icon" type="image/png" href="../assets/psicointeracoes-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-portal="professional" data-page="medications">
+  <div class="shell">
+    <main class="workspace">
+      <header class="topbar">
+        <button class="mobile-sidebar-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="portal-sidebar">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="page-heading">
+          <h1>Psicotr&#243;picos &amp; Tratamentos</h1>
+        </div>
+        <span class="pill-patient" id="active-patient-pill"></span>
+      </header>
+      <section class="page-view" id="view-medications">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Catálogo de Psicotrópicos (ATC N05/N06/N03A)</h2>
+              <input type="search" id="med-search" class="search-input" placeholder="Buscar medicamento ou código ATC">
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Princípio Ativo</th><th>Comercial</th><th>ATC</th><th>Concentração</th><th>Fonte</th></tr>
+                </thead>
+                <tbody id="table-meds"></tbody>
+              </table>
+            </div>
+            <hr class="sep">
+            <h3>Cadastrar Novo Psicotrópico</h3>
+            <form id="form-med" class="form-grid">
+              <div class="row-2">
+                <label>Princípio ativo <input type="text" name="principio_ativo" required placeholder="Ex.: Fluoxetina"></label>
+                <label>Nome comercial <input type="text" name="nome_comercial" placeholder="Ex.: Prozac"></label>
+              </div>
+              <label>Forma farmacêutica <input type="text" name="forma_farmaceutica" required placeholder="Ex.: Comprimido"></label>
+              <div class="row-3">
+                <label>Código ATC <input type="text" name="codigo_atc" required placeholder="N06AB03"></label>
+                <label>Concentração <input type="text" name="concentracao" required placeholder="20 mg"></label>
+                <label>Via <input type="text" name="via_administracao" required value="Oral"></label>
+              </div>
+              <button type="submit" class="btn-cream">Adicionar ao Catálogo Psicotrópico</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Tratamentos do Paciente (<span id="trat-pac-label">nenhum paciente selecionado</span>)</h2>
+              <span class="muted" id="prescribe-badge"></span>
+            </div>
+            <div id="treatments-list"></div>
+            <hr class="sep">
+            <h3>Registrar Nova Prescrição / Tratamento</h3>
+            <form id="form-treatment" class="form-grid">
+              <label>Medicamento psicotrópico
+                <select name="medicamento_id" id="trat-med-select"></select>
+              </label>
+              <div class="row-2">
+                <label>Dose <input type="text" name="dose" required placeholder="Ex.: 25 mg"></label>
+                <label>Frequência <input type="text" name="frequencia" required placeholder="Ex.: 1x à noite"></label>
+              </div>
+              <button type="submit" class="btn-cream" id="btn-prescribe">Registrar Tratamento</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./scripts/medications.js"></script>
+</body>
+</html>

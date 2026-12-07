@@ -1,0 +1,177 @@
+{
+  "realm": "alento",
+  "enabled": true,
+  "displayName": "alento — Cuidado que acompanha",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "roles": {
+    "realm": [
+      { "name": "paciente", "description": "Titular do histórico longitudinal" },
+      { "name": "profissional", "description": "Profissional de saúde habilitado (RBAC+ABAC)" },
+      { "name": "administrador", "description": "Gestão operacional sem acesso irrestrito a dados clínicos" },
+      { "name": "administrador_tecnico", "description": "Operação técnica" }
+    ]
+  },
+  "users": [
+    {
+      "id": "11111111-1111-4111-8111-111111111101",
+      "username": "admin.operacional@alento.local",
+      "email": "admin.operacional@alento.local",
+      "firstName": "Admin",
+      "lastName": "Operacional",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoAdmin!2026", "temporary": false }],
+      "realmRoles": ["administrador"]
+    },
+    {
+      "id": "11111111-1111-4111-8111-111111111102",
+      "username": "admin.tecnico@alento.local",
+      "email": "admin.tecnico@alento.local",
+      "firstName": "Admin",
+      "lastName": "Técnico",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoTech!2026", "temporary": false }],
+      "realmRoles": ["administrador_tecnico"]
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222201",
+      "username": "dra.helena@alento.local",
+      "email": "dra.helena@alento.local",
+      "firstName": "Helena",
+      "lastName": "Vasconcelos",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoMed!2026", "temporary": false }],
+      "realmRoles": ["profissional"],
+      "attributes": {
+        "categoria_profissional": ["psiquiatra"],
+        "profissao_origem": ["medico"],
+        "especialidade": ["Psiquiatria"],
+        "situacao_cadastral": ["ativo"]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222202",
+      "username": "dr.roberto@alento.local",
+      "email": "dr.roberto@alento.local",
+      "firstName": "Roberto",
+      "lastName": "Almeida",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoMed!2026", "temporary": false }],
+      "realmRoles": ["profissional"],
+      "attributes": {
+        "categoria_profissional": ["clinico_geral"],
+        "profissao_origem": ["medico"],
+        "situacao_cadastral": ["ativo"]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222203",
+      "username": "lucas.psicologo@alento.local",
+      "email": "lucas.psicologo@alento.local",
+      "firstName": "Lucas",
+      "lastName": "Mendes",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoPsi!2026", "temporary": false }],
+      "realmRoles": ["profissional"],
+      "attributes": {
+        "categoria_profissional": ["psicologo"],
+        "profissao_origem": ["psicologo"],
+        "especialidade": ["TCC"],
+        "situacao_cadastral": ["ativo"]
+      }
+    },
+    {
+      "id": "22222222-2222-4222-8222-222222222204",
+      "username": "dra.camila.neuro@alento.local",
+      "email": "dra.camila.neuro@alento.local",
+      "firstName": "Camila",
+      "lastName": "Nogueira",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoEsp!2026", "temporary": false }],
+      "realmRoles": ["profissional"],
+      "attributes": {
+        "categoria_profissional": ["especialista"],
+        "profissao_origem": ["medico"],
+        "especialidade": ["Neurologia"],
+        "situacao_cadastral": ["ativo"]
+      }
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333301",
+      "username": "maria.oliveira@alento.local",
+      "email": "maria.oliveira@alento.local",
+      "firstName": "Maria",
+      "lastName": "Oliveira",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoPac!2026", "temporary": false }],
+      "realmRoles": ["paciente"]
+    },
+    {
+      "id": "33333333-3333-4333-8333-333333333302",
+      "username": "rafael.santos@alento.local",
+      "email": "rafael.santos@alento.local",
+      "firstName": "Rafael",
+      "lastName": "Santos",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [{ "type": "password", "value": "AlentoPac!2026", "temporary": false }],
+      "realmRoles": ["paciente"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "alento-backend",
+      "name": "alento FastAPI Backend",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "standardFlowEnabled": false
+    },
+    {
+      "clientId": "alento-web-admin",
+      "name": "alento Plataforma Web Administrativa",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/web-admin/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "alento-web-professional",
+      "name": "alento Plataforma Web Profissional",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/web-professional/*"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "alento-mobile-patient",
+      "name": "alento Aplicativo Mobile do Paciente",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:3000/mobile-patient/*", "alento://auth/callback"],
+      "webOrigins": ["http://localhost:3000"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ]
+}
